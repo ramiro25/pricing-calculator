@@ -27,19 +27,21 @@ footer{color:#747b80;font-size:11px;margin-top:26px}
 <main>
   <header class="top">
     <div><div class="eyebrow">Estudio Chamfer · Herramienta interna</div><h1>Pricing calculator</h1></div>
-    <div class="tag">Versión 1.3 · Freelance</div>
+    <div class="tag">Versión 1.5 · Freelance</div>
   </header>
 
   <section class="card">
     <h2><span class="num">01</span>Tu estructura económica</h2>
     <div class="fields">
       <div class="field"><label for="goal">Objetivo mensual de ingresos netos</label><input id="goal" type="text" inputmode="decimal" data-money="true" placeholder="$ 0,00" autocomplete="off"></div>
-      <div class="field"><label for="hours">Horas disponibles por semana</label><input id="hours" type="number" min="0" step=".5" placeholder="Completar"></div>
-      <div class="field"><label for="billable">Porcentaje de horas facturables (%)</label><input id="billable" type="number" min="1" max="100" placeholder="Completar"></div>
+      <div class="field"><label for="weekdayHours">Disponibilidad lunes a viernes (h/día)</label><input id="weekdayHours" type="number" min="0" step=".5" placeholder="Ej. 3"></div>
+      <div class="field"><label for="saturdayHours">Disponibilidad sábados (h)</label><input id="saturdayHours" type="number" min="0" step=".5" placeholder="Ej. 5"></div>
+      <div class="field"><label for="sundayHours">Disponibilidad domingos (h)</label><input id="sundayHours" type="number" min="0" step=".5" placeholder="Ej. 5"></div>
+      <div class="field"><label>Disponibilidad total semanal</label><input id="weeklyTotal" type="text" value="—" readonly></div>
       <div class="field"><label for="expenses">Gastos fijos mensuales</label><input id="expenses" type="text" inputmode="decimal" data-money="true" placeholder="$ 0,00" autocomplete="off"></div>
       <div class="field"><label for="currency">Moneda de cotización</label><select id="currency"><option value="ARS">ARS</option><option value="USD">USD</option></select></div>
     </div>
-    <p class="hint">El objetivo mensual representa lo que querés llevarte personalmente. Sumá aquí tus costos fijos —incluida la cuota de monotributo—.</p>
+    <p class="hint">El objetivo mensual representa lo que querés llevarte personalmente. Sumá aquí tus costos fijos —incluida la cuota de monotributo—. La tarifa considera facturables todas las horas disponibles que ingreses.</p>
   </section>
 
   <section class="card">
@@ -48,12 +50,15 @@ footer{color:#747b80;font-size:11px;margin-top:26px}
       <div class="field full"><label for="project">Nombre del proyecto</label><input id="project" placeholder="Ej. Local comercial — Palermo"></div>
       <div class="field"><label for="type">Tipo de trabajo</label><select id="type"><option>Documentación arquitectónica</option><option>Desarrollo de mobiliario custom</option><option>Resolución técnica / fabricación</option><option>Proyecto integral</option></select></div>
       <div class="field"><label for="projectHours">Horas estimadas del proyecto</label><input id="projectHours" type="number" min="0" step=".5" placeholder="Completar"></div>
+      <div class="field"><label for="projectAllocation">Porcentaje de disponibilidad semanal asignado al proyecto (%)</label><input id="projectAllocation" type="number" min="0" max="100" step="1" placeholder="Ej. 50"></div>
+      <div class="field"><label>Horas semanales equivalentes</label><input id="projectWeeklyEquivalent" type="text" value="—" readonly></div>
+      <div class="field"><label for="startDate">Fecha estimada de aprobación (inicio)</label><input id="startDate" type="date"></div>
       <div class="field"><label for="complexity">Adicional por complejidad (%)</label><input id="complexity" type="number" min="0" placeholder="Ej. 10"></div>
       <div class="field"><label for="involvement">Adicional por intervención profesional (%)</label><input id="involvement" type="number" min="0" placeholder="Ej. 15"></div>
       <div class="field"><label for="margin">Margen objetivo sobre precio (%)</label><input id="margin" type="number" min="0" max="90" placeholder="Completar"></div>
       <div class="field"><label for="revisions">Rondas de revisión incluidas</label><input id="revisions" type="number" min="0" step="1" value="2"></div>
     </div>
-    <p class="hint">Los adicionales son ajustes explícitos y editables. No uses complejidad e intervención para volver a cargar horas que ya estimaste: eso duplicaría el esfuerzo.</p>
+    <p class="hint">Los adicionales son ajustes explícitos y editables. No uses complejidad e intervención para volver a cargar horas que ya estimaste: eso duplicaría el esfuerzo. La dedicación semanal se distribuye proporcionalmente entre los días según tu disponibilidad.</p>
   </section>
 
   <section class="card">
@@ -81,7 +86,8 @@ footer{color:#747b80;font-size:11px;margin-top:26px}
       <div class="metric"><small>Plazo estimado</small><strong id="delivery">—</strong></div>
     </div>
     <div style="margin-top:15px">
-      <div class="subresult"><span>Fecha de emisión</span><strong id="issueDate">—</strong></div>
+      <div class="subresult"><span>Fecha de inicio estimada</span><strong id="issueDate">—</strong></div>
+      <div class="subresult"><span>Fecha estimada de finalización</span><strong id="deliveryDate">—</strong></div>
       <div class="subresult"><span>Validez del presupuesto</span><strong id="validityOut">—</strong></div>
       <div class="subresult"><span>Vencimiento</span><strong id="expiryDate">—</strong></div>
       <div class="subresult"><span>Plan de pagos</span><strong id="paymentOut">—</strong></div>
@@ -94,13 +100,13 @@ footer{color:#747b80;font-size:11px;margin-top:26px}
     </div>
     <div class="status" id="status">Completá los parámetros personales y las horas del proyecto para calcular.</div>
     <div class="actions"><button id="calculate">Calcular presupuesto</button><button class="secondary" id="print">Imprimir / Guardar PDF</button><button class="secondary" id="reset">Limpiar proyecto</button></div>
-    <p class="note">El costo mínimo es una referencia basada en tu tarifa interna. El precio objetivo suma los adicionales indicados y aplica el margen objetivo. No contempla impuestos específicos ni obligaciones legales.</p>
+    <p class="note">El plazo supone que el porcentaje semanal asignado se distribuye proporcionalmente entre los días según tu disponibilidad. Las horas semanales equivalentes se muestran automáticamente. No contempla feriados ni días excepcionales: ajustá manualmente la fecha estimada si corresponde. El costo mínimo es una referencia basada en tu tarifa interna. El precio objetivo suma los adicionales indicados y aplica el margen objetivo. No contempla impuestos específicos ni obligaciones legales.</p>
   </section>
 
   <footer>Los datos se procesan en este navegador. Esta versión no envía información a ningún servidor.</footer>
 </main>
 <script>
-const ids=['goal','hours','billable','expenses','currency','project','type','projectHours','complexity','involvement','margin','revisions','validity','advance','intermediate','milestone','balance','updates','delay','updateDetail','scope'];
+const ids=['goal','weekdayHours','saturdayHours','sundayHours','expenses','currency','project','type','projectHours','projectAllocation','startDate','complexity','involvement','margin','revisions','validity','advance','intermediate','milestone','balance','updates','delay','updateDetail','scope'];
 const $=id=>document.getElementById(id);
 function parseMoney(raw){
  let s=String(raw??'').trim().replace(/[^0-9,.-]/g,'');
@@ -142,32 +148,63 @@ function formatMoneyInput(el){
  el.value=money(value);
 }
 const dateFmt=d=>new Intl.DateTimeFormat('es-AR',{day:'2-digit',month:'2-digit',year:'numeric'}).format(d);
+const formatHours=v=>Number(v.toFixed(2)).toString().replace('.',',');
+const initialDate=new Date();initialDate.setHours(0,0,0,0);$('startDate').value=[initialDate.getFullYear(),String(initialDate.getMonth()+1).padStart(2,'0'),String(initialDate.getDate()).padStart(2,'0')].join('-');
+function weeklyAvailability(){
+ const weekday=num('weekdayHours')??0, saturday=num('saturdayHours')??0, sunday=num('sundayHours')??0;
+ return {weekday,saturday,sunday,total:weekday*5+saturday+sunday};
+}
+function estimateFinishDate(projectHours, allocationPercent, availability, startDate){
+ const ratio=allocationPercent/100;
+ let remaining=projectHours;
+ const date=new Date(startDate); date.setHours(0,0,0,0);
+ let guard=0;
+ while(remaining>0.000001 && guard<36500){
+   const day=date.getDay();
+   const available=day===0?availability.sunday:(day===6?availability.saturday:availability.weekday);
+   remaining-=available*ratio;
+   if(remaining>0.000001) date.setDate(date.getDate()+1);
+   guard++;
+ }
+ return {date,days:Math.max(1,Math.round((date-startDate)/86400000)+1)};
+}
+function updateAvailabilityOutputs(){
+ const weekly=weeklyAvailability().total, allocation=num('projectAllocation');
+ $('weeklyTotal').value=weekly>0?formatHours(weekly)+' h':'—';
+ $('projectWeeklyEquivalent').value=weekly>0&&allocation!==null?formatHours(weekly*allocation/100)+' h/semana':'—';
+}
 function calculate(){
- const goal=num('goal'), weekly=num('hours'), billable=num('billable'), expenses=num('expenses')??0, ph=num('projectHours'), c=num('complexity')??0, i=num('involvement')??0, m=num('margin'), validity=num('validity'), advance=num('advance'), intermediate=num('intermediate')??0;
+ const goal=num('goal'), availability=weeklyAvailability(), weekly=availability.total, allocation=num('projectAllocation'), projectWeekly=weekly*(allocation??0)/100, expenses=num('expenses')??0, ph=num('projectHours'), c=num('complexity')??0, i=num('involvement')??0, m=num('margin'), validity=num('validity'), advance=num('advance'), intermediate=num('intermediate')??0;
+ updateAvailabilityOutputs();
  const missing=[];
- if(!(goal>0))missing.push('objetivo mensual');if(!(weekly>0))missing.push('horas semanales');if(!(billable>0&&billable<=100))missing.push('% facturable');if(!(ph>0))missing.push('horas del proyecto');if(m===null||m<0||m>=90)missing.push('margen objetivo (0 a 89%)');
+ if(!(goal>0))missing.push('objetivo mensual');
+ if(!(weekly>0))missing.push('disponibilidad semanal');
+ if(!(ph>0))missing.push('horas del proyecto');
+ if(allocation===null||allocation<=0||allocation>100)missing.push('porcentaje semanal asignado al proyecto (mayor que 0 y hasta 100%)');
+ if(m===null||m<0||m>=90)missing.push('margen objetivo (0 a 89%)');
  if(!(validity>0))missing.push('validez');if(advance===null||advance<0||advance>100)missing.push('anticipo');if(intermediate<0||intermediate>100||advance+intermediate>100)missing.push('distribución de pagos (anticipo + intermedio no puede superar 100%)');
- if(missing.length){$('status').textContent='Falta completar o corregir: '+missing.join(', ')+'.';['rate','floor','target','hoursOut','delivery','uplift','profit','marginOut','issueDate','validityOut','expiryDate','paymentOut','revisionsOut'].forEach(x=>$(x).textContent='—');return;}
- const monthlyHours=weekly*52/12*(billable/100);
+ if(missing.length){$('status').textContent='Falta completar o corregir: '+missing.join(', ')+'.';['rate','floor','target','hoursOut','delivery','deliveryDate','uplift','profit','marginOut','issueDate','validityOut','expiryDate','paymentOut','revisionsOut'].forEach(x=>$(x).textContent='—');return;}
+ const monthlyHours=weekly*52/12;
  const monthlyNeed=goal+expenses;
  const rate=monthlyNeed/monthlyHours;
  const floor=rate*ph;
  const adjusted=floor*(1+(c+i)/100);
  const target=adjusted/(1-m/100);
  const profit=target-floor;
- const days=Math.ceil((ph/weekly)*7);
- const today=new Date();today.setHours(0,0,0,0);
+ const dateValue=$('startDate').value;
+ const today=dateValue?(()=>{const [y,mo,d]=dateValue.split('-').map(Number);return new Date(y,mo-1,d);})():new Date();today.setHours(0,0,0,0);
+ const finish=estimateFinishDate(ph,allocation,availability,today);
  const expiry=new Date(today);expiry.setDate(expiry.getDate()+validity);
  const balancePct=100-advance-intermediate;
  const paymentParts=[`Anticipo ${advance}%`];
  if(intermediate>0)paymentParts.push(`Intermedio ${intermediate}%${$('milestone').value.trim()?' ('+$('milestone').value.trim()+')':''}`);
  paymentParts.push(`Saldo ${balancePct}%`);
  $('rate').textContent=money(rate);$('floor').textContent=money(floor);$('target').textContent=money(target);$('hoursOut').textContent=ph+' h';
- $('delivery').textContent=days+' días corridos';
- $('issueDate').textContent=dateFmt(today);$('validityOut').textContent=validity+' días';$('expiryDate').textContent=dateFmt(expiry);
+ $('delivery').textContent=finish.days+' días corridos';
+ $('issueDate').textContent=dateFmt(today);$('deliveryDate').textContent=dateFmt(finish.date);$('validityOut').textContent=validity+' días';$('expiryDate').textContent=dateFmt(expiry);
  $('paymentOut').textContent=paymentParts.join(' · ');$('revisionsOut').textContent=($('revisions').value||'0')+' rondas';
  $('uplift').textContent=(c+i).toFixed(1).replace('.',',')+'%';$('profit').textContent=money(profit);$('marginOut').textContent=((profit/target)*100).toFixed(1).replace('.',',')+'%';
- $('status').textContent='Estimación calculada. El plazo corre desde el inicio efectivo del trabajo; las demoras del cliente pueden modificarlo.';
+ $('status').textContent='Estimación calculada desde la fecha prevista de aprobación. No contempla feriados ni días excepcionales; ajustá manualmente la fecha si corresponde.';
 }
 document.querySelectorAll('[data-money="true"]').forEach(el=>{
  el.addEventListener('focus',()=>{
@@ -182,9 +219,10 @@ $('currency').addEventListener('change',()=>{
 });
 $('calculate').addEventListener('click',calculate);
 $('print').addEventListener('click',()=>window.print());
-$('reset').addEventListener('click',()=>{['project','projectHours','complexity','involvement','margin','milestone','updateDetail'].forEach(id=>$(id).value='');$('type').selectedIndex=0;$('status').textContent='Proyecto limpiado. Completá las horas y calculá nuevamente.';calculate();});
-ids.forEach(id=>$(id).addEventListener('input',()=>{if($('status').textContent.startsWith('Estimación'))calculate();}));
-ids.forEach(id=>$(id).addEventListener('change',()=>{if($('status').textContent.startsWith('Estimación'))calculate();}));
+$('reset').addEventListener('click',()=>{['project','projectHours','projectAllocation','startDate','complexity','involvement','margin','milestone','updateDetail'].forEach(id=>$(id).value='');$('type').selectedIndex=0;$('status').textContent='Proyecto limpiado. Completá las horas y calculá nuevamente.';calculate();});
+ids.forEach(id=>$(id).addEventListener('input',()=>{updateAvailabilityOutputs();if($('status').textContent.startsWith('Estimación'))calculate();}));
+ids.forEach(id=>$(id).addEventListener('change',()=>{updateAvailabilityOutputs();if($('status').textContent.startsWith('Estimación'))calculate();}));
+updateAvailabilityOutputs();
 </script>
 <style>
 @media print{body{background:#fff;color:#111}main{max-width:none;padding:0}.card{background:#fff;border:1px solid #bbb;break-inside:avoid}.metric{background:#f1f1f1}.metric strong{color:#111}input,select,textarea{background:#fff;color:#111;border:1px solid #bbb}.tag{color:#333}.actions,.note,footer{display:none}.eyebrow,label,.hint,.metric small,.subresult span{color:#555}button{display:none}}
